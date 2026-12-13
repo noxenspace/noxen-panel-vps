@@ -1,0 +1,28 @@
+services:
+  panel:
+    build: .
+    container_name: panel
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "8080"
+      BK_DATA_DIR: /data
+      NX_SUPERVISE: "0"
+      AUTO_SETUP: primary
+    volumes:
+      - ./data:/data
+    # Default: only the panel/proxy port is published.
+    ports:
+      - "8080:8080"
+    # For the Xbox DNS portal also publish:  - "53:53/udp"  - "53:53/tcp"  - "80:80"  - "443:443"  and set DNS_PORTAL=true
+    # If you enable extra protocols that use their own ports (Hysteria2, TUIC, WireGuard, ...),
+    # use host networking instead of "ports:" (Linux only):
+    # network_mode: host
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "256k"
+        max-file: "1"
