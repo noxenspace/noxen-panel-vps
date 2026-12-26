@@ -1,7 +1,0 @@
-node_modules/
-data/
-bk-data/
-.env
-*.log
-*.tmp
-.DS_Store
